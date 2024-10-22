@@ -14,12 +14,10 @@ Com base nos pontos destacados acima, conclui que uma abordagem eficaz seria um 
 
 Considerando a baixa probabilidade de ocorrência, a maioria das transações será bem-sucedida, evitando bloqueios excessivos e minimizando a sobrecarga do sistema.
 
-<aside>
-💡
+***
 
-Para a implementação
 
-</aside>
+### Para a implementação
 
 É necessário a criação de um campo de versão para detectar as modificações concorrentes, ou seja, cada registro de conta possui um campo `version`.
 
