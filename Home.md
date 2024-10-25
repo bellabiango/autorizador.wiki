@@ -36,12 +36,13 @@ sequenceDiagram
     participant BancoDeDados
 
     Cliente->>Autorizador: Solicita Transação
-    Autorizador->>BancoDeDados: Ler Saldo e Versão Atual
-    BancoDeDados-->>Autorizador: Retorna Saldo e Versão Atual
-    Autorizador->>Autorizador: Calcular Novo Saldo
-
     loop Tentativas (até limite ou tempo)
+        Autorizador->>BancoDeDados: Ler Saldo e Versão Atual
+        BancoDeDados-->>Autorizador: Retorna Saldo e Versão Atual
+        Autorizador->>Autorizador: Calcular Novo Saldo
+
         Autorizador->>BancoDeDados: Atualizar Saldo e Versão (versão + 1)
+        
         alt Atualização Bem-sucedida
             BancoDeDados-->>Autorizador: Confirmação de Atualização
             Autorizador->>Cliente: Transação Aprovada
